@@ -1,0 +1,41 @@
+package practiceSenelium1;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class KeyboardActionDemo {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		String weburl=
+		"https://demoqa.com/text-box";
+		WebDriver browser = new EdgeDriver();
+		browser.manage().window().maximize();
+		browser.get(weburl);
+		Actions keyAction= new Actions(browser);
+		WebDriverWait Wait= new WebDriverWait(browser,Duration.ofSeconds(10));
+		WebElement fullName = browser.findElement(By.id("userName"));
+		WebElement email = browser.findElement(By.id("userEmail"));
+		fullName.sendKeys("Hai");
+		
+		keyAction.keyDown(fullName,Keys.SHIFT)
+		.sendKeys("your_emil@gamil")
+		.sendKeys("")
+		.keyUp(fullName,Keys.SHIFT)
+		.perform();
+		
+		keyAction.keyDown(email,Keys.SHIFT)
+		.sendKeys("your_password")
+		.keyUp(email,Keys.SHIFT)
+		.perform();
+
+	}
+
+}
